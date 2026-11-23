@@ -1,7 +1,8 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
+import GitGraph from "@/components/GitGraph.astro";
 import { site } from "@/data/site";
 ---
 <BaseLayout title={site.name}>
-  <section class="container section"><h1>{site.name}</h1></section>
+  <section class="container section"><h1>{site.name}</h1><GitGraph variant="compact" /></section>
 </BaseLayout>

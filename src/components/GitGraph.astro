@@ -1,0 +1,56 @@
+---
+import { timeline } from "@/data/timeline";
+import { layoutTimeline } from "@/lib/gitgraph";
+
+interface Props {
+  variant: "compact" | "full";
+  id?: string;
+}
+
+const { variant, id } = Astro.props;
+const g = layoutTimeline(timeline, variant, variant === "full" ? { rowGap: 72 } : {});
+const label = "Career timeline drawn as a git graph";
+---
+<figure class:list={["gitgraph", variant]} id={id}>
+  <svg viewBox={`0 0 ${g.width} ${g.height}`} role="img" aria-label={label} preserveAspectRatio="xMinYMin meet">
+    {g.edges.map((e, i) => (
+      <path class:list={["edge", `lane-${e.lane}`]} d={e.d} pathLength="1" style={`--i:${i}`} />
+    ))}
+    {g.nodes.map((n, i) => (
+      <g class:list={["node", `lane-${n.lane}`, { head: n.head }]} style={`--i:${i}`}>
+        <circle cx={n.x} cy={n.y} r={n.head ? 8 : 6} />
+        <text class="label" x={g.labelX} y={n.y - 3}>{n.label}</text>
+        <text class="sub" x={g.labelX} y={n.y + 14}>
+          {variant === "full" ? `${n.when} · ${n.sub ?? ""}` : n.sub}
+        </text>
+      </g>
+    ))}
+  </svg>
+  <ol class="visually-hidden">
+    {g.nodes.map((n) => (
+      <li>{n.when}: {n.label}{n.sub ? `, ${n.sub}` : ""}{n.head ? " (current)" : ""}</li>
+    ))}
+  </ol>
+</figure>
+<style>
+  .gitgraph { margin: 0; }
+  svg { width: 100%; height: auto; overflow: visible; display: block; }
+  .compact svg { max-width: 420px; }
+  .full svg { max-width: 760px; }
+  .edge { fill: none; stroke-width: 3; stroke-linecap: round; }
+  .lane-main.edge { stroke: var(--main); }
+  .lane-branch.edge { stroke: var(--branch); }
+  .lane-research.edge { stroke: var(--merge); }
+  .lane-main circle { fill: var(--main); }
+  .lane-branch circle { fill: var(--branch); }
+  .lane-research circle { fill: var(--merge); }
+  .head circle { fill: var(--bg); stroke: var(--main); stroke-width: 3; }
+  .label { font-family: var(--font-body); font-weight: 500; font-size: 14px; fill: var(--ink); }
+  .sub { font-family: var(--font-body); font-size: 12px; fill: var(--muted); }
+  @media (prefers-reduced-motion: no-preference) {
+    .edge { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.7s ease-out forwards; animation-delay: calc(var(--i) * 0.12s); }
+    .node { animation: appear 0.4s ease-out both; animation-delay: calc(0.25s + var(--i) * 0.12s); }
+  }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+</style>
