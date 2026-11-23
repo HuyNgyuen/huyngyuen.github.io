@@ -14,6 +14,8 @@ export interface TimelineEntry {
   group?: string;
   /** Label of the collapsed node; read from the first entry of the group. */
   compactLabel?: string;
+  /** Second line of the collapsed node; read from the first entry of the group. Keep it short. */
+  compactSub?: string;
 }
 
 /** Chronological order. Add a milestone by appending an entry. */
@@ -37,6 +39,7 @@ export const timeline: TimelineEntry[] = [
     detail: "Built and tested features with React.js.",
     group: "fpt",
     compactLabel: "FPT IS internships",
+    compactSub: "React, Playwright",
   },
   {
     id: "fpt-qa",

@@ -25,5 +25,9 @@ export function tagIndex<T extends NoteLike>(notes: T[]): Map<string, number> {
 }
 
 export function tagSlug(tag: string): string {
-  return tag.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return tag
+    .toLowerCase()
+    .replace(/\+/g, "-plus")
+    .replace(/#/g, "-sharp")
+    .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 }

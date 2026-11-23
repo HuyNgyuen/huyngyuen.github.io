@@ -56,12 +56,19 @@ describe("layoutTimeline", () => {
     expect(full.sub).toBe("QA / Automation Tester Intern");
     expect(full.detail).toContain("Playwright");
     expect(compact.detail).toBeUndefined();
-    expect(compact.sub).toBe("Software Development Intern, QA / Automation Tester Intern");
+    expect(compact.sub).toBe("React, Playwright");
   });
 
   it("draws one edge path per branch node, leaving and rejoining main", () => {
     const g = layoutTimeline(timeline, "compact");
     expect(g.edges.filter((e) => e.lane !== "main")).toHaveLength(2);
     expect(g.edges.every((e) => e.d.startsWith("M"))).toBe(true);
+  });
+});
+
+describe("compact sub for merged groups", () => {
+  it("uses the group's compactSub when given", () => {
+    const g = layoutTimeline(timeline, "compact");
+    expect(g.nodes.find((n) => n.label === "FPT IS internships")!.sub).toBe("React, Playwright");
   });
 });

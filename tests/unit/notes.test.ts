@@ -33,3 +33,15 @@ describe("tagIndex", () => {
     expect(idx.get("flutter")).toBe(1);
   });
 });
+
+import { tagSlug } from "@/lib/notes";
+describe("tagSlug", () => {
+  it("keeps C, C++ and C# apart", () => {
+    const slugs = ["C", "C++", "C#"].map(tagSlug);
+    expect(new Set(slugs).size).toBe(3);
+  });
+  it("strips Vietnamese diacritics", () => {
+    expect(tagSlug("kiểm-thử")).toBe("kiem-thu");
+    expect(tagSlug("Đồ án")).toBe("do-an");
+  });
+});

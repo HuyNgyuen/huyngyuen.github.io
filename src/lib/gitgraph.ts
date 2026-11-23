@@ -49,13 +49,13 @@ const span = (start: string, end?: string) => (end ? `${start} – ${end}` : sta
 
 function compactRows(entries: TimelineEntry[]): Row[] {
   const rows: Row[] = [];
-  const seen = new Map<string, Row & { roles: string[]; starts: string[]; ends: string[] }>();
+  const seen = new Map<string, Row & { roles: string[]; starts: string[]; ends: string[]; compactSub?: string }>();
   for (const e of entries) {
     if (e.group && seen.has(e.group)) {
       const row = seen.get(e.group)!;
       if (!row.roles.includes(e.role)) row.roles.push(e.role);
       row.ends.push(e.end ?? e.start);
-      row.sub = row.roles.join(", ");
+      row.sub = row.compactSub ?? row.roles.join(", ");
       row.when = span(row.starts[0], row.ends.at(-1));
       row.head ||= Boolean(e.head);
       continue;
@@ -64,9 +64,10 @@ function compactRows(entries: TimelineEntry[]): Row[] {
       id: e.group ?? e.id,
       lane: e.lane,
       label: e.group ? e.compactLabel ?? e.title : e.title,
-      sub: e.role,
+      sub: e.group && e.compactSub ? e.compactSub : e.role,
       when: span(e.start, e.end),
       head: Boolean(e.head),
+      compactSub: e.compactSub,
       roles: [e.role],
       starts: [e.start],
       ends: [e.end ?? e.start],

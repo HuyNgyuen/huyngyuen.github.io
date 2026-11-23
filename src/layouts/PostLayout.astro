@@ -26,7 +26,7 @@ const jsonLd = {
 const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 const toc = headings.filter((h) => h.depth === 2);
 ---
-<BaseLayout title={title} description={description} jsonLd={jsonLd} ogType="article">
+<BaseLayout title={title} description={description} jsonLd={jsonLd} ogType="article" lang={lang}>
   <div class="container section">
     <a href="/notes">All notes</a>
     <article lang={lang} class="post">

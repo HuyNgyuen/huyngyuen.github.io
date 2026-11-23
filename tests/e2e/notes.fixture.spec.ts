@@ -5,6 +5,7 @@ const TITLE = "Xin chào, đây là bài viết thử nghiệm";
 test("a Vietnamese post renders with lang=vi and loaded fonts", async ({ page }) => {
   await page.goto("/notes/xin-chao");
   await expect(page.locator('article[lang="vi"]')).toBeVisible();
+  await expect(page.locator("html")).toHaveAttribute("lang", "vi");
   await expect(page.locator("h1")).toHaveText(TITLE);
   await page.evaluate(() => document.fonts.ready);
   const ok = await page.evaluate(
