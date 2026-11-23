@@ -1,0 +1,38 @@
+---
+import "@fontsource/bricolage-grotesque/500.css";
+import "@fontsource/bricolage-grotesque/800.css";
+import "@fontsource/ibm-plex-sans/400.css";
+import "@fontsource/ibm-plex-sans/400-italic.css";
+import "@fontsource/ibm-plex-sans/500.css";
+import "@/styles/tokens.css";
+import "@/styles/global.css";
+import BaseHead from "@/components/BaseHead.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  lang?: "en" | "vi";
+  jsonLd?: object;
+}
+
+const { title, description, ogImage, lang = "en", jsonLd } = Astro.props;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <BaseHead title={title} description={description} ogImage={ogImage}>
+      {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    </BaseHead>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

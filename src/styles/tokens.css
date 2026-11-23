@@ -1,0 +1,47 @@
+/* Layout idea: left-aligned, one ~1100px column; the git graph is the single accent element. */
+:root {
+  --bg: #fbfcfd;
+  --surface: #ffffff;
+  --ink: #0e1b2c;
+  --muted: #536173;
+  --line: #dbe2ea;
+  --main: #1f5fd1;
+  --branch: #e0821f;
+  --merge: #2f9e6e;
+  --branch-text: #a65a0c;
+  --merge-text: #1f7a52;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1422;
+    --surface: #111c2d;
+    --ink: #e7edf5;
+    --muted: #9aa8b9;
+    --line: #233247;
+    --main: #6ea2ff;
+    --branch: #f0a04b;
+    --merge: #4cc38a;
+    --branch-text: #f0a04b;
+    --merge-text: #4cc38a;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1422;
+  --surface: #111c2d;
+  --ink: #e7edf5;
+  --muted: #9aa8b9;
+  --line: #233247;
+  --main: #6ea2ff;
+  --branch: #f0a04b;
+  --merge: #4cc38a;
+  --branch-text: #f0a04b;
+  --merge-text: #4cc38a;
+  color-scheme: dark;
+}

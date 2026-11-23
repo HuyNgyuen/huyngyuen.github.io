@@ -1,32 +1,21 @@
-# Prerequisites
-*.d
+# build output
+dist/
+.astro/
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
-*.obj
+# dependencies
+node_modules/
 
-# Precompiled Headers
-*.gch
-*.pch
+# logs
+npm-debug.log*
 
-# Compiled Dynamic libraries
-*.so
-*.dylib
-*.dll
+# environment
+.env
+.env.*
 
-# Fortran module files
-*.mod
-*.smod
+# test output
+test-results/
+playwright-report/
 
-# Compiled Static libraries
-*.lai
-*.la
-*.a
-*.lib
-
-# Executables
-*.exe
-*.out
-*.app
+# local tooling
+.superpowers/
+.DS_Store

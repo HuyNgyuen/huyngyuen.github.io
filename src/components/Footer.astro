@@ -1,0 +1,27 @@
+---
+import { site } from "@/data/site";
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container foot">
+    <div class="stack" style="--gap: 6px">
+      <p class="name">{site.name}</p>
+      <p class="muted">Ho Chi Minh City, Vietnam</p>
+    </div>
+    <ul class="links">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.links.github}>GitHub</a></li>
+      <li><a href={site.links.linkedin}>LinkedIn</a></li>
+      <li><a href="/rss.xml">RSS</a></li>
+    </ul>
+    <p class="muted small">© {year} {site.name}. Built with Astro.</p>
+  </div>
+</footer>
+<style>
+  .site-footer { border-top: 1px solid var(--line); margin-top: 48px; }
+  .foot { display: grid; gap: 16px; padding-block: 32px; grid-template-columns: 1fr auto; align-items: start; }
+  .name { font-family: var(--font-display); font-weight: 800; }
+  .links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .small { grid-column: 1 / -1; font-size: 0.85rem; }
+  @media (max-width: 640px) { .foot { grid-template-columns: 1fr; } }
+</style>
