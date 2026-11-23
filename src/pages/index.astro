@@ -10,9 +10,19 @@ import { filterPublished } from "@/lib/notes";
 const projects = featured(await getCollection("projects"));
 const notes = filterPublished(await getCollection("notes")).slice(0, 3);
 const hasNotes = notes.length > 0;
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: site.name,
+  alternateName: site.fullName,
+  url: Astro.site?.toString(),
+  jobTitle: "Software Engineer",
+  email: `mailto:${site.email}`,
+  sameAs: [site.links.github, site.links.linkedin],
+};
 const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 ---
-<BaseLayout title={site.name}>
+<BaseLayout title={site.name} jsonLd={person}>
   <section class="container hero">
     <div class="intro stack" style="--gap: 20px">
       <h1>I build full-stack products, from the database to the phone in your hand.</h1>

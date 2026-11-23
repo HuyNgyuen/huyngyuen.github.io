@@ -3,18 +3,30 @@ import type { CollectionEntry } from "astro:content";
 import type { MarkdownHeading } from "astro";
 import BaseLayout from "./BaseLayout.astro";
 import { readingTime, tagSlug } from "@/lib/notes";
+import { site } from "@/data/site";
 
 interface Props {
   post: CollectionEntry<"notes">;
   headings: MarkdownHeading[];
-  jsonLd?: object;
 }
-const { post, headings, jsonLd } = Astro.props;
+const { post, headings } = Astro.props;
 const { title, description, pubDate, updatedDate, tags, lang } = post.data;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  ...(updatedDate ? { dateModified: updatedDate.toISOString() } : {}),
+  inLanguage: lang,
+  keywords: tags.join(", "),
+  url: new URL(`/notes/${post.id}`, Astro.site).toString(),
+  author: { "@type": "Person", name: site.name, url: Astro.site?.toString() },
+};
 const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
 const toc = headings.filter((h) => h.depth === 2);
 ---
-<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+<BaseLayout title={title} description={description} jsonLd={jsonLd} ogType="article">
   <div class="container section">
     <a href="/notes">All notes</a>
     <article lang={lang} class="post">

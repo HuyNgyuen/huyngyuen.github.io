@@ -16,14 +16,15 @@ interface Props {
   ogImage?: string;
   lang?: "en" | "vi";
   jsonLd?: object;
+  ogType?: "website" | "article";
 }
 
-const { title, description, ogImage, lang = "en", jsonLd } = Astro.props;
+const { title, description, ogImage, lang = "en", jsonLd, ogType } = Astro.props;
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
-    <BaseHead title={title} description={description} ogImage={ogImage}>
+    <BaseHead title={title} description={description} ogImage={ogImage} ogType={ogType}>
       {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     </BaseHead>
   </head>
