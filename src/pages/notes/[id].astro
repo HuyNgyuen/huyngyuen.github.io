@@ -1,0 +1,17 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import PostLayout from "@/layouts/PostLayout.astro";
+import { filterPublished } from "@/lib/notes";
+
+export async function getStaticPaths() {
+  const notes = filterPublished(await getCollection("notes"));
+  return notes.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+interface Props { post: CollectionEntry<"notes">; }
+const { post } = Astro.props;
+const { Content, headings } = await render(post);
+---
+<PostLayout post={post} headings={headings}>
+  <Content />
+</PostLayout>

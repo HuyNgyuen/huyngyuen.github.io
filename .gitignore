@@ -19,3 +19,4 @@ playwright-report/
 # local tooling
 .superpowers/
 .DS_Store
+dist-fixture/

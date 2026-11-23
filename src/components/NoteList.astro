@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { readingTime } from "@/lib/notes";
+
+interface Props { notes: CollectionEntry<"notes">[]; }
+const { notes } = Astro.props;
+const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
+---
+<ul class="list">
+  {notes.map((n) => (
+    <li>
+      <a class="title" href={`/notes/${n.id}`} lang={n.data.lang}>{n.data.title}</a>
+      <p class="desc muted" lang={n.data.lang}>{n.data.description}</p>
+      <p class="meta muted">
+        <time datetime={n.data.pubDate.toISOString()}>{fmt.format(n.data.pubDate)}</time>
+        <span>{readingTime(n.body ?? "")} min read</span>
+        <span class="badge">{n.data.lang.toUpperCase()}</span>
+      </p>
+    </li>
+  ))}
+</ul>
+<style>
+  .list { list-style: none; margin: 0; padding: 0; display: grid; }
+  li { display: grid; gap: 6px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .title { font-family: var(--font-display); font-weight: 500; font-size: 1.3rem; color: var(--ink); text-decoration: none; }
+  .title:hover { text-decoration: underline; text-decoration-color: var(--main); }
+  .desc { max-width: 68ch; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.88rem; }
+  .badge { font-weight: 500; color: var(--main); }
+</style>

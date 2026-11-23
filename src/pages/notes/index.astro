@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NoteList from "@/components/NoteList.astro";
+import { filterPublished, tagIndex, tagSlug } from "@/lib/notes";
+import { site } from "@/data/site";
+
+const notes = filterPublished(await getCollection("notes"));
+const tags = [...tagIndex(notes).entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+---
+<BaseLayout title="Notes" description="Notes by Huy Nguyen on web, mobile, testing and machine learning.">
+  <section class="container section">
+    <div class="stack" style="--gap: 12px">
+      <h1>Notes</h1>
+      <p class="muted prose">What I learn while building things, in English or Vietnamese. Follow along with <a href="/rss.xml">RSS</a>.</p>
+    </div>
+    {tags.length > 0 && (
+      <nav class="tagbar" aria-label="Tags">
+        <ul class="tags">{tags.map(([t, n]) => <li><a href={`/notes/tags/${tagSlug(t)}`}>{t} ({n})</a></li>)}</ul>
+      </nav>
+    )}
+    {notes.length > 0
+      ? <NoteList notes={notes} />
+      : (
+        <div class="empty stack" style="--gap: 10px">
+          <h2>No notes yet</h2>
+          <p class="muted">The first posts are being written. Subscribe to <a href="/rss.xml">the RSS feed</a> to get them when they land, or see what I'm building on <a href={site.links.github}>GitHub</a>.</p>
+        </div>
+      )}
+  </section>
+</BaseLayout>
+<style>
+  .tagbar { margin: 28px 0 8px; }
+  .tags a { text-decoration: none; }
+  .empty { margin-top: 32px; padding: 28px; border: 1px dashed var(--line); border-radius: 10px; max-width: 640px; }
+  .empty h2 { font-size: 1.3rem; }
+</style>

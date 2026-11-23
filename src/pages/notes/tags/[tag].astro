@@ -1,0 +1,25 @@
+---
+import { getCollection, type CollectionEntry } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import NoteList from "@/components/NoteList.astro";
+import { filterPublished, tagIndex, tagSlug } from "@/lib/notes";
+
+export async function getStaticPaths() {
+  const notes = filterPublished(await getCollection("notes"));
+  return [...tagIndex(notes).keys()].map((tag) => ({
+    params: { tag: tagSlug(tag) },
+    props: { tag, notes: notes.filter((n) => n.data.tags.includes(tag)) },
+  }));
+}
+
+interface Props { tag: string; notes: CollectionEntry<"notes">[]; }
+const { tag, notes } = Astro.props;
+---
+<BaseLayout title={`Notes tagged ${tag}`}>
+  <section class="container section">
+    <a href="/notes">All notes</a>
+    <h1 class="h">Tagged “{tag}”</h1>
+    <NoteList notes={notes} />
+  </section>
+</BaseLayout>
+<style>.h { margin: 16px 0 24px; }</style>

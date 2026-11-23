@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from "astro:content";
+import type { MarkdownHeading } from "astro";
+import BaseLayout from "./BaseLayout.astro";
+import { readingTime, tagSlug } from "@/lib/notes";
+
+interface Props {
+  post: CollectionEntry<"notes">;
+  headings: MarkdownHeading[];
+  jsonLd?: object;
+}
+const { post, headings, jsonLd } = Astro.props;
+const { title, description, pubDate, updatedDate, tags, lang } = post.data;
+const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" });
+const toc = headings.filter((h) => h.depth === 2);
+---
+<BaseLayout title={title} description={description} jsonLd={jsonLd}>
+  <div class="container section">
+    <a href="/notes">All notes</a>
+    <article lang={lang} class="post">
+      <header class="stack" style="--gap: 14px">
+        <h1>{title}</h1>
+        <p class="meta muted" lang="en">
+          <time datetime={pubDate.toISOString()}>{fmt.format(pubDate)}</time>
+          {updatedDate && <span>Updated <time datetime={updatedDate.toISOString()}>{fmt.format(updatedDate)}</time></span>}
+          <span>{readingTime(post.body ?? "")} min read</span>
+          <span class="badge" data-test="lang-badge">{lang.toUpperCase()}</span>
+        </p>
+        {tags.length > 0 && <ul class="tags" aria-label="Tags">{tags.map((t) => <li><a href={`/notes/tags/${tagSlug(t)}`}>{t}</a></li>)}</ul>}
+      </header>
+      {toc.length >= 3 && (
+        <nav class="toc" aria-label="On this page" lang="en">
+          <p class="toc-h">On this page</p>
+          <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+        </nav>
+      )}
+      <div class="prose body"><slot /></div>
+    </article>
+  </div>
+</BaseLayout>
+<style>
+  .post { margin-top: 20px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 0.92rem; }
+  .badge { font-weight: 500; color: var(--main); }
+  .tags a { text-decoration: none; }
+  .toc { margin-top: 28px; padding: 16px 20px; border-left: 3px solid var(--main); background: var(--surface); max-width: 68ch; }
+  .toc-h { font-weight: 500; margin-bottom: 6px; }
+  .toc ol { margin: 0; padding-left: 20px; }
+  .body { margin-top: 32px; }
+</style>
