@@ -1,0 +1,87 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const authors = [
+  { name: "Lê Đình Hiển" },
+  { name: "Nguyễn Huỳnh Minh Học" },
+  { name: "Nguyễn Đỗ Huy", me: true },
+  { name: "Nguyễn Gia Huy" },
+  { name: "Lý Ngọc Quân" },
+  { name: "Hà Thanh Dũng", note: "corresponding author" },
+];
+const results = [
+  { defense: "No defense", acc: "4.0%" },
+  { defense: "Denoising autoencoder", acc: "45.0%" },
+  { defense: "Input randomization", acc: "39.8%" },
+  { defense: "Adversarial training", acc: "12.0%" },
+];
+const role =
+  "Worked in the defense group, exploring ways to make the model more robust, and contributed to the literature review and the write-up on adversarial attacks.";
+---
+<BaseLayout title="Research" description="Improving Deep Learning Robustness Against Adversarial Image Attacks, accepted for presentation at FJCAI 2026.">
+  <article class="container section">
+    <header class="stack" style="--gap: 16px">
+      <p class="muted">Research</p>
+      <h1>Improving Deep Learning Robustness Against Adversarial Image Attacks</h1>
+      <p class="authors">
+        {authors.map((a, i) => (
+          <>
+            {a.me ? <strong>{a.name}</strong> : <span>{a.name}</span>}{a.note ? ` (${a.note})` : ""}{i < authors.length - 1 ? ", " : ""}
+          </>
+        ))}
+      </p>
+      <p class="muted">Faculty of Information Technology, Saigon University</p>
+      <p class="status">Accepted for presentation at FJCAI 2026</p>
+      <p class="muted venue">
+        National Conference on Artificial Intelligence (FISU Joint Conference on Artificial Intelligence), Cần Thơ, 27–28 March 2026.
+        Listed as paper 18 in the <a href="https://fjcai.ctu.edu.vn/accepted-paper">accepted papers</a>, AI Applications track.
+      </p>
+    </header>
+
+    <div class="body">
+      <div class="prose">
+        <h2>Summary</h2>
+        <p>
+          Image classifiers can be fooled by small changes to an image that a person would not notice. We tested three
+          gradient-based attacks, FGSM, BIM and PGD, against MobileNetV2 at a weak and a strong perturbation level, using a
+          200-image subset of ImageNet. Strong iterative attacks broke the undefended model almost completely: under strong
+          PGD, accuracy fell from 100% on clean images to 0%.
+        </p>
+        <p>
+          We then compared three defenses: a denoising autoencoder that cleans the image before classification, an input
+          randomization pipeline, and adversarial training. Simple preprocessing recovered a large part of the accuracy at a
+          moderate cost in inference time, while our adversarially trained model kept its clean accuracy but stayed fragile
+          in this setting.
+        </p>
+        <h2>My role</h2>
+        <p>{role}</p>
+        <p class="muted">The paper grew out of a Saigon University student research project, SVC2025-164.</p>
+      </div>
+
+      <figure class="results">
+        <figcaption>Average accuracy under strong FGSM, BIM and PGD</figcaption>
+        <table>
+          <thead><tr><th scope="col">Defense</th><th scope="col" class="num">Accuracy</th></tr></thead>
+          <tbody>
+            {results.map((r) => (
+              <tr><td>{r.defense}</td><td class="num">{r.acc}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </figure>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .authors { font-size: 1.05rem; max-width: 70ch; }
+  .status { font-weight: 500; color: var(--merge-text); }
+  .venue { max-width: 70ch; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 48px; margin-top: 40px; align-items: start; }
+  .results { margin: 0; border-top: 3px solid var(--merge); padding-top: 14px; }
+  figcaption { font-size: 0.95rem; color: var(--muted); margin-bottom: 8px; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  th { font-weight: 500; font-size: 0.9rem; color: var(--muted); }
+  .num { text-align: right; }
+  @media (max-width: 860px) { .body { grid-template-columns: 1fr; } }
+</style>

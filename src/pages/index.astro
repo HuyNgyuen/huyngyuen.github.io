@@ -1,8 +1,77 @@
 ---
+import { getCollection } from "astro:content";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import GitGraph from "@/components/GitGraph.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
 import { site } from "@/data/site";
+import { featured } from "@/lib/projects";
+import { filterPublished } from "@/lib/notes";
+
+const projects = featured(await getCollection("projects"));
+const notes = filterPublished(await getCollection("notes")).slice(0, 3);
+const hasNotes = notes.length > 0;
+const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric" });
 ---
 <BaseLayout title={site.name}>
-  <section class="container section"><h1>{site.name}</h1><GitGraph variant="compact" /></section>
+  <section class="container hero">
+    <div class="intro stack" style="--gap: 20px">
+      <h1>I build full-stack products, from the database to the phone in your hand.</h1>
+      <p class="lede muted">
+        Software Engineer at ATHL Solutions in Ho Chi Minh City. I work mostly in TypeScript and Flutter{hasNotes ? ", and I write about what I learn along the way" : ""}.
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="/projects">See projects</a>
+        {hasNotes ? <a class="btn" href="/notes">Read notes</a> : <a class="btn" href="/research">Read my paper</a>}
+      </div>
+    </div>
+    <GitGraph variant="compact" />
+  </section>
+
+  <section class="container section" aria-labelledby="featured-h">
+    <div class="section-head">
+      <h2 id="featured-h">Selected projects</h2>
+      <a href="/projects">All projects</a>
+    </div>
+    <div class="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
+  </section>
+
+  {hasNotes && (
+    <section class="container section" aria-labelledby="notes-h" data-test="notes-block">
+      <div class="section-head">
+        <h2 id="notes-h">Latest notes</h2>
+        <a href="/notes">All notes</a>
+      </div>
+      <ul class="note-list">
+        {notes.map((n) => (
+          <li>
+            <a href={`/notes/${n.id}`} lang={n.data.lang}>{n.data.title}</a>
+            <time class="muted" datetime={n.data.pubDate.toISOString()}>{fmt.format(n.data.pubDate)}</time>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  <section class="container section contact" aria-labelledby="contact-h">
+    <h2 id="contact-h">Get in touch</h2>
+    <p class="muted">The quickest way to reach me is email. I'm also on LinkedIn and GitHub.</p>
+    <ul class="contact-links">
+      <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+      <li><a href={site.links.linkedin}>LinkedIn</a></li>
+      <li><a href={site.links.github}>GitHub</a></li>
+    </ul>
+  </section>
 </BaseLayout>
+<style>
+  .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 40px; align-items: center; padding-top: clamp(40px, 7vw, 80px); padding-bottom: clamp(8px, 3vw, 24px); }
+  .lede { max-width: 46ch; font-size: 1.1rem; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+  .note-list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .note-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .note-list a { color: var(--ink); font-weight: 500; text-decoration: none; }
+  .note-list a:hover { text-decoration: underline; }
+  .contact { display: grid; gap: 12px; }
+  .contact-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 500; }
+  @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+</style>

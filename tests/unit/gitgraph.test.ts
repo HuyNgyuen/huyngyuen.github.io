@@ -53,7 +53,9 @@ describe("layoutTimeline", () => {
   it("carries detail only in the full variant", () => {
     const full = layoutTimeline(timeline, "full").nodes.find((n) => n.id === "fpt-qa")!;
     const compact = layoutTimeline(timeline, "compact").nodes.find((n) => n.label === "FPT IS internships")!;
-    expect(full.sub).toContain("Playwright");
+    expect(full.sub).toBe("QA / Automation Tester Intern");
+    expect(full.detail).toContain("Playwright");
+    expect(compact.detail).toBeUndefined();
     expect(compact.sub).toBe("Software Development Intern, QA / Automation Tester Intern");
   });
 

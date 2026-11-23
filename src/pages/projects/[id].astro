@@ -1,0 +1,55 @@
+---
+import { getCollection, render, type CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import TextCover from "@/components/TextCover.astro";
+import { KIND_LABELS } from "@/lib/projects";
+
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+interface Props { project: CollectionEntry<"projects">; }
+const { project } = Astro.props;
+const { title, summary, tech, repo, demo, cover, kind, period, team } = project.data;
+const { Content } = await render(project);
+---
+<BaseLayout title={title} description={summary}>
+  <article class="container section">
+    <a class="back" href="/projects">All projects</a>
+    <header class="stack" style="--gap: 14px">
+      <p class="kind muted">{KIND_LABELS[kind].replace(/s$/, "")}{period ? `, ${period}` : ""}{team ? `, ${team}` : ""}</p>
+      <h1>{title}</h1>
+      <p class="lede">{summary}</p>
+      <div class="actions">
+        <a class="btn primary" href={repo}>Source on GitHub</a>
+        {demo && <a class="btn" href={demo}>Live demo</a>}
+      </div>
+    </header>
+    <div class="cover">
+      {cover
+        ? <Image src={cover} alt={`Screenshot of ${title}`} widths={[640, 1100]} sizes="(max-width: 1100px) 100vw, 1060px" class="img" />
+        : <TextCover title={title} tech={tech} />}
+    </div>
+    <div class="body">
+      <div class="prose"><Content /></div>
+      <aside>
+        <h2 class="aside-h">Built with</h2>
+        <ul class="tags">{tech.map((t) => <li>{t}</li>)}</ul>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+<style>
+  .back { display: inline-block; margin-bottom: 24px; font-size: 0.95rem; }
+  .lede { font-size: 1.15rem; max-width: 60ch; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .cover { margin-block: 32px; }
+  .img { border-radius: 10px; border: 1px solid var(--line); width: 100%; }
+  .cover :global(.text-cover) { max-width: 560px; }
+  .body { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: start; }
+  .aside-h { font-size: 1rem; margin-bottom: 10px; }
+  aside .tags { flex-direction: column; color: var(--ink); font-weight: 400; }
+  @media (max-width: 760px) { .body { grid-template-columns: 1fr; gap: 24px; } }
+</style>

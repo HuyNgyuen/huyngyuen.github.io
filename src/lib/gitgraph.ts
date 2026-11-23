@@ -7,6 +7,8 @@ export interface GraphNode {
   lane: Lane;
   label: string;
   sub?: string;
+  /** Extra line, full variant only. */
+  detail?: string;
   when: string;
   head: boolean;
 }
@@ -38,6 +40,7 @@ interface Row {
   lane: Lane;
   label: string;
   sub?: string;
+  detail?: string;
   when: string;
   head: boolean;
 }
@@ -79,7 +82,8 @@ function fullRows(entries: TimelineEntry[]): Row[] {
     id: e.id,
     lane: e.lane,
     label: e.title,
-    sub: e.detail ? `${e.role}. ${e.detail}` : e.role,
+    sub: e.role,
+    detail: e.detail,
     when: span(e.start, e.end),
     head: Boolean(e.head),
   }));

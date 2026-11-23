@@ -6,7 +6,7 @@ test.describe("without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
   test("the compact graph is fully visible", async ({ page }) => {
     await page.goto("/");
-    const graph = page.locator("figure.gitgraph svg");
+    const graph = page.locator("figure.gitgraph .labels");
     for (const label of compactLabels) await expect(graph.getByText(label, { exact: true })).toBeVisible();
   });
 });

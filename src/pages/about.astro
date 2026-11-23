@@ -1,7 +1,79 @@
 ---
+import { Image } from "astro:assets";
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import GitGraph from "@/components/GitGraph.astro";
+import { site } from "@/data/site";
+import profile from "@/assets/profile.jpg";
+
+const skills = [
+  {
+    tier: "Daily drivers",
+    items: ["TypeScript", "Node.js", "NestJS", "Prisma", "PostgreSQL", "Next.js", "React", "Tailwind CSS", "Flutter", "Dart", "Docker", "Jest", "Playwright", "Zalo Mini App", "TanStack Query", "BLoC", "MinIO", "Swagger", "REST APIs"],
+  },
+  {
+    tier: "Familiar with",
+    items: ["JavaScript", "Python", "Java", "PHP", "Express", "MySQL", "SQL Server", "Redis", "Meilisearch", "Socket.IO", "Firebase", "Vite", "Nginx", "GitHub Actions", "Linux"],
+  },
+  { tier: "Data and AI", items: ["pandas", "NumPy", "scikit-learn", "Deep learning (adversarial robustness)", "Gemini API", "OpenAI API"] },
+  { tier: "Ways of working", items: ["Agile / Scrum", "Conventional Commits", "Pull-request reviews", "Page Object Model for end-to-end tests"] },
+];
 ---
-<BaseLayout title="About">
-  <section class="container section"><h1>About</h1><GitGraph variant="full" id="journey" /></section>
+<BaseLayout title="About" description="About Huy Nguyen: background, career timeline and skills.">
+  <section class="container section intro">
+    <Image src={profile} alt={`Portrait of ${site.name}`} width={160} height={160} class="photo" />
+    <div class="stack prose" style="--gap: 14px">
+      <h1>About</h1>
+      <p>
+        I'm {site.name} ({site.fullName}), a software engineer at ATHL Solutions in Ho Chi Minh City. I build products end
+        to end: backend APIs and databases, web admin panels, and mobile apps in Flutter and as Zalo Mini Apps.
+      </p>
+      <p>
+        I studied Information Technology at Saigon University from 2021 to 2026. Along the way I interned twice at FPT IS,
+        first building features in React and later writing Playwright tests, and co-authored a paper on making image
+        models harder to fool.
+      </p>
+      <p>
+        At ATHL I work on a multi-tenant content management platform, an omni-channel customer care platform with
+        AI-assisted replies, customer-facing mobile apps, and technical documentation. That work is under NDA, so the
+        details stay private.
+      </p>
+      <ul class="contact">
+        <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        <li><a href={site.links.linkedin}>LinkedIn</a></li>
+        <li><a href={site.links.github}>GitHub</a></li>
+        {site.cvUrl && <li><a href={site.cvUrl}>CV</a></li>}
+      </ul>
+    </div>
+  </section>
+
+  <section class="container section" aria-labelledby="journey-h">
+    <h2 id="journey-h" class="sec-h">Journey</h2>
+    <GitGraph variant="full" id="journey" />
+  </section>
+
+  <section class="container section" aria-labelledby="skills-h">
+    <h2 id="skills-h" class="sec-h">Skills</h2>
+    <div class="skills">
+      {skills.map((s) => (
+        <div class="tier">
+          <h3>{s.tier}</h3>
+          <ul>{s.items.map((i) => <li>{i}</li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
 </BaseLayout>
+<style>
+  .intro { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 40px; align-items: start; }
+  .photo { border-radius: 12px; border: 1px solid var(--line); }
+  .contact { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 24px; font-weight: 500; }
+  .sec-h { margin-bottom: 24px; }
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+  .tier { border-top: 3px solid var(--main); padding-top: 12px; }
+  .tier:nth-child(2) { border-color: var(--line); }
+  .tier:nth-child(3) { border-color: var(--merge); }
+  .tier:nth-child(4) { border-color: var(--branch); }
+  .tier h3 { margin-bottom: 10px; }
+  .tier ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; color: var(--muted); }
+  @media (max-width: 640px) { .intro { grid-template-columns: 1fr; gap: 20px; } .photo { width: 112px; height: 112px; } }
+</style>

@@ -1,0 +1,25 @@
+---
+interface Props {
+  title: string;
+  tech: string[];
+}
+const { title, tech } = Astro.props;
+---
+<div class="text-cover" data-test="text-cover" aria-hidden="true">
+  <svg class="mark" viewBox="0 0 60 80" width="36" height="48">
+    <line x1="12" y1="4" x2="12" y2="76" stroke="var(--main)" stroke-width="4" stroke-linecap="round" />
+    <path d="M12 20c22 0 30 8 30 20s-8 20-30 20" fill="none" stroke="var(--branch)" stroke-width="4" />
+    <circle cx="42" cy="40" r="6" fill="var(--branch)" />
+  </svg>
+  <p class="t">{title}</p>
+  <p class="s">{tech.slice(0, 3).join(" / ")}</p>
+</div>
+<style>
+  .text-cover {
+    aspect-ratio: 16 / 9; display: grid; align-content: end; gap: 4px; padding: 20px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px; position: relative; overflow: hidden;
+  }
+  .mark { position: absolute; top: 16px; right: 18px; }
+  .t { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; line-height: 1.1; color: var(--ink); }
+  .s { font-size: 0.85rem; color: var(--muted); }
+</style>

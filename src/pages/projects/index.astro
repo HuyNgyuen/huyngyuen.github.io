@@ -1,0 +1,28 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import { groupByKind, KIND_LABELS, type ProjectKind } from "@/lib/projects";
+
+const groups = groupByKind(await getCollection("projects"));
+const kinds = Object.keys(groups) as ProjectKind[];
+---
+<BaseLayout title="Projects" description="Personal and coursework projects by Huy Nguyen: Flutter, Python, Java, PHP and more.">
+  <section class="container section">
+    <div class="stack head" style="--gap: 12px">
+      <h1>Projects</h1>
+      <p class="muted prose">Things I built on my own or for university courses. The source is public on GitHub. My work at ATHL Solutions is under NDA, so it isn't shown here.</p>
+    </div>
+    {kinds.map((kind) => groups[kind].length > 0 && (
+      <section class="group" aria-labelledby={`k-${kind}`}>
+        <h2 id={`k-${kind}`}>{KIND_LABELS[kind]}</h2>
+        <div class="grid">{groups[kind].map((p) => <ProjectCard project={p} showCover={kind !== "coursework"} />)}</div>
+      </section>
+    ))}
+  </section>
+</BaseLayout>
+<style>
+  .head { margin-bottom: 16px; }
+  .group { margin-top: 48px; display: grid; gap: 24px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 28px; }
+</style>
