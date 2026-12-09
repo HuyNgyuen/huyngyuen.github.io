@@ -15,7 +15,7 @@ async function rowsDontOverlap(page: Page) {
 for (const width of [320, 375, 768, 1280]) {
   test.describe(`at ${width}px`, () => {
     test.use({ viewport: { width, height: 900 } });
-    for (const route of ["/", "/about"]) {
+    for (const route of ["/", "/about/"]) {
       test(`${route} graph rows do not overlap`, async ({ page }) => {
         await page.goto(route);
         await rowsDontOverlap(page);

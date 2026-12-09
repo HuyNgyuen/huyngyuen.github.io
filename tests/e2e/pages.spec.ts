@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 const ROLE =
   "Worked in the defense group, exploring ways to make the model more robust, and contributed to the literature review and the write-up on adversarial attacks.";
 
-const routes = ["/", "/projects", "/projects/wallshare", "/projects/dsa-starter", "/research", "/about"];
+const routes = ["/", "/projects/", "/projects/wallshare/", "/projects/dsa-starter/", "/research/", "/about/"];
 
 for (const route of routes) {
   test(`${route} loads with one h1`, async ({ page }) => {
@@ -21,24 +21,24 @@ test("home shows three featured projects", async ({ page }) => {
 });
 
 test("projects page lists every project grouped by kind", async ({ page }) => {
-  await page.goto("/projects");
+  await page.goto("/projects/");
   await expect(page.locator("[data-test=project-card]")).toHaveCount(11);
-  for (const h of ["Projects", "Games", "Coursework"]) await expect(page.getByRole("heading", { level: 2, name: h })).toBeVisible();
+  for (const h of ["Main projects", "Games", "Coursework"]) await expect(page.getByRole("heading", { level: 2, name: h })).toBeVisible();
 });
 
 test("a project without a cover gets a text cover", async ({ page }) => {
-  await page.goto("/projects/dsa-starter");
+  await page.goto("/projects/dsa-starter/");
   await expect(page.locator("[data-test=text-cover]")).toBeVisible();
   await expect(page.locator('img[src=""]')).toHaveCount(0);
 });
 
 test("a project detail links to its repo", async ({ page }) => {
-  await page.goto("/projects/wallshare");
+  await page.goto("/projects/wallshare/");
   await expect(page.locator('a[href="https://github.com/HuyNgyuen/WallShare"]')).toBeVisible();
 });
 
 test("research page states the facts exactly", async ({ page }) => {
-  await page.goto("/research");
+  await page.goto("/research/");
   const body = page.locator("main");
   await expect(body).toContainText("Accepted for presentation at FJCAI 2026");
   await expect(body).toContainText(ROLE);
@@ -49,21 +49,21 @@ test("research page states the facts exactly", async ({ page }) => {
 });
 
 test("no CV link while site.cvUrl is unset", async ({ page }) => {
-  for (const route of ["/", "/about"]) {
+  for (const route of ["/", "/about/"]) {
     await page.goto(route);
     await expect(page.getByRole("link", { name: /^CV$/ })).toHaveCount(0);
   }
 });
 
 test("404 page links home", async ({ page }) => {
-  const res = await page.goto("/nope");
+  const res = await page.goto("/nope/");
   expect(res?.status()).toBe(404);
   await expect(page.locator('main a[href="/"]')).toBeVisible();
 });
 
 test.describe("phone width", () => {
   test.use({ viewport: { width: 375, height: 800 } });
-  for (const route of ["/", "/projects", "/about", "/research"]) {
+  for (const route of ["/", "/projects/", "/about/", "/research/"]) {
     test(`${route} has no horizontal scroll`, async ({ page }) => {
       await page.goto(route);
       const w = await page.evaluate(() => document.documentElement.scrollWidth);

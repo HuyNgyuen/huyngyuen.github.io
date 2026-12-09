@@ -104,16 +104,20 @@ export function layoutTimeline(
   const laneX = (lane: Lane) => LEFT + LANE_ORDER.indexOf(lane) * laneGap;
   const rows = variant === "compact" ? compactRows(entries) : fullRows(entries);
 
-  const nodes: GraphNode[] = rows.map((r, i) => ({ ...r, x: laneX(r.lane), y: TOP + i * rowGap }));
   const half = rowGap / 2;
+  // A side-lane first entry branches off half a row above itself; keep that inside the canvas.
+  const top = TOP + (rows[0] && rows[0].lane !== "main" ? half : 0);
+  const nodes: GraphNode[] = rows.map((r, i) => ({ ...r, x: laneX(r.lane), y: top + i * rowGap }));
   const edges: GraphEdge[] = [];
   let bottom = nodes.at(-1)?.y ?? TOP;
+  let mainTop = nodes[0]?.y ?? TOP;
 
   for (const n of nodes) {
     if (n.lane === "main") continue;
     const y1 = n.y - half;
     const y2 = n.y + half;
     bottom = Math.max(bottom, y2);
+    mainTop = Math.min(mainTop, y1);
     edges.push({
       from: n.id,
       to: "main",
@@ -122,7 +126,7 @@ export function layoutTimeline(
     });
   }
   if (nodes.length) {
-    edges.unshift({ from: nodes[0].id, to: "main", lane: "main", d: `M${LEFT} ${nodes[0].y} L${LEFT} ${bottom}` });
+    edges.unshift({ from: nodes[0].id, to: "main", lane: "main", d: `M${LEFT} ${mainTop} L${LEFT} ${bottom}` });
   }
 
   const maxX = Math.max(LEFT, ...nodes.map((n) => n.x));

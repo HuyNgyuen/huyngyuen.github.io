@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 test("notes page shows the empty state when nothing is published", async ({ page }) => {
-  await page.goto("/notes");
+  await page.goto("/notes/");
   await expect(page.locator("main")).toContainText(/No notes yet/);
   await expect(page.locator('main a[href="/rss.xml"]').first()).toBeVisible();
 });
@@ -24,5 +24,5 @@ test("RSS is valid XML with no items", async ({ page, request }) => {
 });
 
 test("drafts are not built", async ({ request }) => {
-  expect((await request.get("/notes/fgsm-vs-pgd")).status()).toBe(404);
+  expect((await request.get("/notes/fgsm-vs-pgd/")).status()).toBe(404);
 });

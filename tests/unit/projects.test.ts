@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { featured, groupByKind, sortProjects } from "@/lib/projects";
+import { featured, groupByKind, sortProjects, KIND_LABELS, KIND_SINGULAR } from "@/lib/projects";
 
 type Kind = "project" | "game" | "coursework";
 const p = (id: string, order: number, kind: Kind = "project", isFeatured = false) => ({
@@ -26,5 +26,12 @@ describe("groupByKind", () => {
     expect(g.coursework.map((x) => x.id)).toEqual(["dsa-starter"]);
     expect(g.project.map((x) => x.id)).toEqual(["wallshare"]);
     expect(g.game.map((x) => x.id)).toEqual(["pacman"]);
+  });
+});
+
+describe("kind labels", () => {
+  it("name the main group differently from the page title", () => {
+    expect(KIND_LABELS.project).toBe("Main projects");
+    expect(KIND_SINGULAR).toEqual({ project: "Project", game: "Game", coursework: "Coursework" });
   });
 });

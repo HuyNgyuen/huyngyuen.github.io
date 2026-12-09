@@ -28,7 +28,7 @@ const toc = headings.filter((h) => h.depth === 2);
 ---
 <BaseLayout title={title} description={description} jsonLd={jsonLd} ogType="article" lang={lang}>
   <div class="container section">
-    <a href="/notes">All notes</a>
+    <a href="/notes/">All notes</a>
     <article lang={lang} class="post">
       <header class="stack" style="--gap: 14px">
         <h1>{title}</h1>
@@ -38,7 +38,7 @@ const toc = headings.filter((h) => h.depth === 2);
           <span>{readingTime(post.body ?? "")} min read</span>
           <span class="badge" data-test="lang-badge">{lang.toUpperCase()}</span>
         </p>
-        {tags.length > 0 && <ul class="tags" aria-label="Tags">{tags.map((t) => <li><a href={`/notes/tags/${tagSlug(t)}`}>{t}</a></li>)}</ul>}
+        {tags.length > 0 && <ul class="tags" aria-label="Tags">{tags.map((t) => <li><a href={`/notes/tags/${tagSlug(t)}/`}>{t}</a></li>)}</ul>}
       </header>
       {toc.length >= 3 && (
         <nav class="toc" aria-label="On this page" lang="en">

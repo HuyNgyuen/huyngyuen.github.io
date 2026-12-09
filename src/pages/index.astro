@@ -30,8 +30,8 @@ const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", y
         Software Engineer at ATHL Solutions in Ho Chi Minh City. I work mostly in TypeScript and Flutter{hasNotes ? ", and I write about what I learn along the way" : ""}.
       </p>
       <div class="cta">
-        <a class="btn primary" href="/projects">See projects</a>
-        {hasNotes ? <a class="btn" href="/notes">Read notes</a> : <a class="btn" href="/research">Read my paper</a>}
+        <a class="btn primary" href="/projects/">See projects</a>
+        {hasNotes ? <a class="btn" href="/notes/">Read notes</a> : <a class="btn" href="/research/">Read my paper</a>}
       </div>
     </div>
     <GitGraph variant="compact" />
@@ -40,7 +40,7 @@ const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", y
   <section class="container section" aria-labelledby="featured-h">
     <div class="section-head">
       <h2 id="featured-h">Selected projects</h2>
-      <a href="/projects">All projects</a>
+      <a href="/projects/">All projects</a>
     </div>
     <div class="grid">{projects.map((p) => <ProjectCard project={p} />)}</div>
   </section>
@@ -49,12 +49,12 @@ const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", y
     <section class="container section" aria-labelledby="notes-h" data-test="notes-block">
       <div class="section-head">
         <h2 id="notes-h">Latest notes</h2>
-        <a href="/notes">All notes</a>
+        <a href="/notes/">All notes</a>
       </div>
       <ul class="note-list">
         {notes.map((n) => (
           <li>
-            <a href={`/notes/${n.id}`} lang={n.data.lang}>{n.data.title}</a>
+            <a href={`/notes/${n.id}/`} lang={n.data.lang}>{n.data.title}</a>
             <time class="muted" datetime={n.data.pubDate.toISOString()}>{fmt.format(n.data.pubDate)}</time>
           </li>
         ))}

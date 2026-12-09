@@ -9,7 +9,7 @@ const fmt = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", y
 <ul class="list">
   {notes.map((n) => (
     <li>
-      <a class="title" href={`/notes/${n.id}`} lang={n.data.lang}>{n.data.title}</a>
+      <a class="title" href={`/notes/${n.id}/`} lang={n.data.lang}>{n.data.title}</a>
       <p class="desc muted" lang={n.data.lang}>{n.data.description}</p>
       <p class="meta muted">
         <time datetime={n.data.pubDate.toISOString()}>{fmt.format(n.data.pubDate)}</time>

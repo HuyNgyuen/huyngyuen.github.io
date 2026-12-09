@@ -45,3 +45,17 @@ describe("tagSlug", () => {
     expect(tagSlug("Đồ án")).toBe("do-an");
   });
 });
+
+import { feedLanguage } from "@/lib/notes";
+describe("feedLanguage", () => {
+  const n = (lang: "en" | "vi") => ({ data: { draft: false, pubDate: new Date(), lang } });
+  it("uses the shared language of every item", () => {
+    expect(feedLanguage([n("vi"), n("vi")])).toBe("vi");
+  });
+  it("is undefined when languages are mixed", () => {
+    expect(feedLanguage([n("vi"), n("en")])).toBeUndefined();
+  });
+  it("defaults to en for an empty feed", () => {
+    expect(feedLanguage([])).toBe("en");
+  });
+});

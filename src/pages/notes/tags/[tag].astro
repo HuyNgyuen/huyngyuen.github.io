@@ -17,7 +17,7 @@ const { tag, notes } = Astro.props;
 ---
 <BaseLayout title={`Notes tagged ${tag}`}>
   <section class="container section">
-    <a href="/notes">All notes</a>
+    <a href="/notes/">All notes</a>
     <h1 class="h">Tagged “{tag}”</h1>
     <NoteList notes={notes} />
   </section>

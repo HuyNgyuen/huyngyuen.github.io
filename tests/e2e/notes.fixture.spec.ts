@@ -3,7 +3,7 @@ import { test, expect } from "@playwright/test";
 const TITLE = "Xin chào, đây là bài viết thử nghiệm";
 
 test("a Vietnamese post renders with lang=vi and loaded fonts", async ({ page }) => {
-  await page.goto("/notes/xin-chao");
+  await page.goto("/notes/xin-chao/");
   await expect(page.locator('article[lang="vi"]')).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
   await expect(page.locator("h1")).toHaveText(TITLE);
@@ -16,7 +16,7 @@ test("a Vietnamese post renders with lang=vi and loaded fonts", async ({ page })
 });
 
 test("post shows reading time, language and tags", async ({ page }) => {
-  await page.goto("/notes/xin-chao");
+  await page.goto("/notes/xin-chao/");
   await expect(page.locator("main")).toContainText("1 min read");
   await expect(page.locator("[data-test=lang-badge]")).toHaveText("VI");
   await page.getByRole("link", { name: "kiểm-thử" }).click();
@@ -31,4 +31,9 @@ test("home lists the published note", async ({ page }) => {
 test("RSS has one item", async ({ request }) => {
   const xml = await (await request.get("/rss.xml")).text();
   expect((xml.match(/<item>/g) ?? []).length).toBe(1);
+});
+
+test("RSS language follows the posts", async ({ request }) => {
+  const xml = await (await request.get("/rss.xml")).text();
+  expect(xml).toContain("<language>vi</language>");
 });

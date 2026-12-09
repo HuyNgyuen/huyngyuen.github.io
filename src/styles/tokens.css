@@ -6,7 +6,7 @@
   --muted: #536173;
   --line: #dbe2ea;
   --main: #1f5fd1;
-  --branch: #e0821f;
+  --branch: #d57b1d; /* spec #e0821f darkened to reach 3:1 against --bg */
   --merge: #2f9e6e;
   --branch-text: #a65a0c;
   --merge-text: #1f7a52;

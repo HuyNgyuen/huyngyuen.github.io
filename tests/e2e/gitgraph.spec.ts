@@ -22,6 +22,6 @@ test("reduced motion leaves the graph static", async ({ page }) => {
 });
 
 test("the full graph has a screen-reader list of every milestone", async ({ page }) => {
-  await page.goto("/about");
+  await page.goto("/about/");
   await expect(page.locator("#journey ol.visually-hidden li")).toHaveCount(5);
 });

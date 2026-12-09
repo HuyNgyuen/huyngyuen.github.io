@@ -5,8 +5,14 @@ export interface ProjectLike {
 }
 
 export const KIND_LABELS: Record<ProjectKind, string> = {
-  project: "Projects",
+  project: "Main projects",
   game: "Games",
+  coursework: "Coursework",
+};
+
+export const KIND_SINGULAR: Record<ProjectKind, string> = {
+  project: "Project",
+  game: "Game",
   coursework: "Coursework",
 };
 

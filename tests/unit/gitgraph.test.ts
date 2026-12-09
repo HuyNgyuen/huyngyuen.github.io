@@ -72,3 +72,20 @@ describe("compact sub for merged groups", () => {
     expect(g.nodes.find((n) => n.label === "FPT IS internships")!.sub).toBe("React, Playwright");
   });
 });
+
+describe("edge cases", () => {
+  it("keeps a side-lane first entry inside the canvas and joined to main", () => {
+    const entries: TimelineEntry[] = [
+      { id: "a", start: "2020", title: "Side", role: "r", lane: "branch" },
+      { id: "b", start: "2021", title: "Main", role: "r", lane: "main" },
+    ];
+    const g = layoutTimeline(entries, "full");
+    const ys = g.edges.flatMap((e) => (e.d.match(/-?\d+(\.\d+)?/g) ?? []).map(Number).filter((_, i) => i % 2 === 1));
+    expect(Math.min(...ys)).toBeGreaterThanOrEqual(0);
+    const main = g.edges.find((e) => e.lane === "main")!;
+    const branch = g.edges.find((e) => e.lane === "branch")!;
+    const mainTop = Number(main.d.match(/^M\S+ (\S+)/)![1]);
+    const branchTop = Number(branch.d.match(/^M\S+ (\S+)/)![1]);
+    expect(mainTop).toBeLessThanOrEqual(branchTop);
+  });
+});

@@ -16,7 +16,7 @@ const tags = [...tagIndex(notes).entries()].sort((a, b) => b[1] - a[1] || a[0].l
     </div>
     {tags.length > 0 && (
       <nav class="tagbar" aria-label="Tags">
-        <ul class="tags">{tags.map(([t, n]) => <li><a href={`/notes/tags/${tagSlug(t)}`}>{t} ({n})</a></li>)}</ul>
+        <ul class="tags">{tags.map(([t, n]) => <li><a href={`/notes/tags/${tagSlug(t)}/`}>{t} ({n})</a></li>)}</ul>
       </nav>
     )}
     {notes.length > 0

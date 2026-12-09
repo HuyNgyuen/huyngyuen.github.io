@@ -1,5 +1,5 @@
 export interface NoteLike {
-  data: { draft: boolean; pubDate: Date; tags?: string[] };
+  data: { draft: boolean; pubDate: Date; tags?: string[]; lang?: "en" | "vi" };
 }
 
 const WORDS_PER_MINUTE = 220;
@@ -30,4 +30,11 @@ export function tagSlug(tag: string): string {
     .replace(/\+/g, "-plus")
     .replace(/#/g, "-sharp")
     .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}
+
+/** The feed's <language>: shared by every item, "en" when empty, undefined when mixed. */
+export function feedLanguage<T extends NoteLike>(notes: T[]): "en" | "vi" | undefined {
+  const langs = new Set(notes.map((n) => n.data.lang ?? "en"));
+  if (langs.size === 0) return "en";
+  return langs.size === 1 ? [...langs][0] : undefined;
 }

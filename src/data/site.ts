@@ -27,10 +27,10 @@ export const site: SiteConfig = {
     linkedin: "https://www.linkedin.com/in/huy-nguyen-977b15241/",
   },
   nav: [
-    { label: "Work", href: "/about#journey" },
-    { label: "Projects", href: "/projects" },
-    { label: "Research", href: "/research" },
-    { label: "Notes", href: "/notes" },
+    { label: "Work", href: "/about/#journey" },
+    { label: "Projects", href: "/projects/" },
+    { label: "Research", href: "/research/" },
+    { label: "Notes", href: "/notes/" },
   ],
 };
 

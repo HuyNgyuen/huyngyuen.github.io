@@ -12,7 +12,7 @@ test("home has absolute OG image, canonical and Person JSON-LD", async ({ page }
 });
 
 test("every page has a description and og:title", async ({ page }) => {
-  for (const route of ["/projects", "/research", "/about", "/notes"]) {
+  for (const route of ["/projects/", "/research/", "/about/", "/notes/"]) {
     await page.goto(route);
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /.{40,}/);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Huy Nguyen/);

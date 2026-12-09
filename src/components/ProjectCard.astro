@@ -9,7 +9,7 @@ interface Props {
 }
 const { project, showCover = true } = Astro.props;
 const { title, summary, tech, cover, team } = project.data;
-const href = `/projects/${project.id}`;
+const href = `/projects/${project.id}/`;
 ---
 <article class="card" data-test="project-card">
   {showCover && (
