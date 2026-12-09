@@ -65,7 +65,7 @@ export const timeline: TimelineEntry[] = [
     title: "ATHL Solutions",
     role: "Software Engineer",
     lane: "main",
-    detail: "Full-stack products: web platforms, Flutter apps and Zalo Mini Apps.",
+    detail: "Full-stack products: web platforms and Zalo Mini Apps.",
     head: true,
   },
 ];
