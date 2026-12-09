@@ -1,17 +1,23 @@
 ---
 ---
-<button class="theme-toggle" type="button" aria-label="Toggle colour theme" data-theme-toggle>
+<button class="theme-toggle" type="button" aria-label="Toggle colour theme" aria-pressed="false" data-theme-toggle>
   <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
   <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/></svg>
 </button>
 <script is:inline>
   (function () {
+    var root = document.documentElement;
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
       btn.addEventListener("click", function () {
-        var root = document.documentElement;
         var next = root.dataset.theme === "dark" ? "light" : "dark";
         root.dataset.theme = next;
-        try { localStorage.setItem("theme", next); } catch (e) {}
+        btn.setAttribute("aria-pressed", String(next === "dark"));
+        try {
+          localStorage.setItem("theme", next);
+        } catch (e) {
+          document.cookie = "theme=" + next + "; path=/; max-age=31536000; SameSite=Lax";
+        }
       });
     });
   })();
@@ -22,6 +28,8 @@
     border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer;
   }
   .icon-moon { display: none; }
+  /* Without JavaScript nothing sets data-theme and the button could not work, so hide it. */
+  :global(:root:not([data-theme])) .theme-toggle { display: none; }
   :global(:root[data-theme="dark"]) .icon-moon { display: block; }
   :global(:root[data-theme="dark"]) .icon-sun { display: none; }
 </style>

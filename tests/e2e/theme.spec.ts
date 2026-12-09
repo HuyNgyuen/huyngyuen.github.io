@@ -47,3 +47,31 @@ test("no flash of the wrong theme", async ({ page }) => {
   await page.goto("/");
   expect(await page.evaluate(() => (window as any).__themeAtDCL)).toBe("dark");
 });
+
+test("keeps the choice across pages when localStorage throws", async ({ page }) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => { throw new Error("blocked"); };
+    Storage.prototype.getItem = () => { throw new Error("blocked"); };
+  });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await page.click(toggle);
+  await page.goto("/about/");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+});
+
+test("aria-pressed reflects the dark theme", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  await expect(page.locator(toggle)).toHaveAttribute("aria-pressed", "false");
+  await page.click(toggle);
+  await expect(page.locator(toggle)).toHaveAttribute("aria-pressed", "true");
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+  test("the inert toggle is hidden", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator(toggle)).toBeHidden();
+  });
+});

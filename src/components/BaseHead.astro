@@ -35,7 +35,11 @@ const fullTitle = title === site.name ? `${site.name} · ${site.title}` : `${tit
 <script is:inline>
   (function () {
     var stored = null;
-    try { stored = localStorage.getItem("theme"); } catch (e) {}
+    try { stored = localStorage.getItem("theme"); } catch (e) {
+      // Storage blocked: fall back to the cookie the toggle writes.
+      var m = document.cookie.match(/(?:^|; )theme=(light|dark)/);
+      stored = m ? m[1] : null;
+    }
     var theme = stored === "light" || stored === "dark"
       ? stored
       : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
