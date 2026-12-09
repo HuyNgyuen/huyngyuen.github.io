@@ -29,7 +29,7 @@ npm run e2e        # browser tests (Playwright); run `npm run build` first
 
 ## Guards
 
-`scripts/check-forbidden.mjs` runs in CI before every deploy. It fails the build if the site contains a phone number, job-seeking phrases, or any term listed in the `FORBIDDEN_TERMS` repository secret (comma-separated). Keep internal names that must never be published in that secret, not in this repo.
+`scripts/check-forbidden.mjs` runs in CI on every pull request and before every deploy, on the sources and again on the built site. It fails if any text file or PDF (a CV, for example) contains a phone number, job-seeking phrases, or any term listed in the `FORBIDDEN_TERMS` repository secret (comma-separated, matched as whole words). Keep internal names that must never be published in that secret, not in this repo. Run it locally with `npm run check:forbidden`; reading PDFs needs `pdftotext` (poppler-utils).
 
 `scripts/check-js-budget.mjs` checks that the home page ships no more than 50 KB of gzipped JavaScript.
 

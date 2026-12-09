@@ -3,6 +3,7 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  pull_request:
   workflow_dispatch:
 
 permissions:
@@ -24,15 +25,18 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Install pdftotext (the guard reads PDFs such as a CV)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: Unit tests
         run: npx vitest run
-      - name: Block phone numbers, hiring copy and NDA terms
-        run: node scripts/check-forbidden.mjs src public
+      - name: Block phone numbers, hiring copy and NDA terms in the sources
+        run: node scripts/check-forbidden.mjs src public README.md
         env:
           FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
 
   build:
     needs: check
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -40,9 +44,17 @@ jobs:
         uses: withastro/action@v6
         with:
           node-version: 22
+      - name: Install pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+      # Runs before the deploy job, so a hit in the built site stops the release.
+      - name: Block phone numbers, hiring copy and NDA terms in the built site
+        run: node scripts/check-forbidden.mjs dist
+        env:
+          FORBIDDEN_TERMS: ${{ secrets.FORBIDDEN_TERMS }}
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
