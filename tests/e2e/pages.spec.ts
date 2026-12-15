@@ -43,7 +43,9 @@ test("research page states the facts exactly", async ({ page }) => {
   await expect(body).toContainText("Accepted for presentation at FJCAI 2026");
   await expect(body).toContainText(ROLE);
   await expect(page.locator("main strong", { hasText: "Nguyễn Đỗ Huy" })).toBeVisible();
-  await expect(page.locator('main a[href$=".pdf"]')).toHaveCount(0);
+  const pdf = page.locator('main a[href="/papers/improving-deep-learning-robustness-adversarial-image-attacks.pdf"]');
+  await expect(pdf).toHaveCount(1);
+  await expect(pdf).toContainText("Read the paper (PDF)");
   await expect(page.locator('a[href="https://fjcai.ctu.edu.vn/accepted-paper"]')).toBeVisible();
   for (const n of ["4.0%", "45.0%", "39.8%", "12.0%"]) await expect(body).toContainText(n);
 });
@@ -70,4 +72,24 @@ test.describe("phone width", () => {
       expect(w).toBeLessThanOrEqual(375);
     });
   }
+});
+
+test("the paper PDF is served", async ({ request }) => {
+  const res = await request.get("/papers/improving-deep-learning-robustness-adversarial-image-attacks.pdf");
+  expect(res.status()).toBe(200);
+  expect(res.headers()["content-type"]).toContain("application/pdf");
+});
+
+test("Flutter, Dart and BLoC sit under Familiar with, not Daily drivers", async ({ page }) => {
+  await page.goto("/about/");
+  const tier = (name: string) => page.locator(".tier", { has: page.getByRole("heading", { name }) });
+  for (const t of ["Flutter", "Dart", "BLoC"]) {
+    await expect(tier("Familiar with").getByText(t, { exact: true })).toBeVisible();
+    await expect(tier("Daily drivers").getByText(t, { exact: true })).toHaveCount(0);
+  }
+});
+
+test("the home intro no longer leads with Flutter", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".lede")).not.toContainText("Flutter");
 });
