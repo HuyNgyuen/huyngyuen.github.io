@@ -20,7 +20,7 @@ export const site: SiteConfig = {
   fullName: "Nguyễn Đỗ Huy",
   title: "Full-stack Developer",
   description:
-    "Huy Nguyen is a full-stack developer in Ho Chi Minh City working in TypeScript and Flutter. Projects, research and notes.",
+    "Huy Nguyen is a full-stack developer in Ho Chi Minh City working mostly in TypeScript. Projects, research and notes.",
   email: "huyngyuen1308@gmail.com",
   links: {
     github: "https://github.com/HuyNgyuen",
